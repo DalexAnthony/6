@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --primary: #fff;
+  /* Fondo nuevo: degradado entre azul oscuro y morado */
+  --bg-color: linear-gradient(145deg, #1a1f3b, #4c1d6f);
+  --bg-envelope-color: #6b0f1a; /* borgoña oscuro */
+  --envelope-tab: #801424;     /* tapa ligeramente más clara */
+  --envelope-cover: #7b1321;   /* cuerpo del sobre */
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --txt-color: #444;
+  --heart-color: #8b5cf6; /* 💜 morado (similar al violeta de Tailwind) */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--bg-color);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.container > .envelope-wrapper {
+  background: var(--bg-envelope-color);
+  box-shadow: 0 0 40px var(--shadow-color);
+  border-radius: 8px;
+}
+
+.envelope-wrapper > .envelope {
+  position: relative;
+  width: 320px;
+  height: 250px;
+}
+
+/* Tapa superior */
+.envelope-wrapper > .envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  border-top: 140px solid var(--envelope-tab);
+  border-right: 160px solid transparent;
+  border-left: 160px solid transparent;
+  transform-origin: top;
+  transition: all 0.5s ease-in-out 0.7s;
+}
+
+/* Cuerpo del sobre */
+.envelope-wrapper > .envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 0px;
+  height: 0px;
+  border-top: 140px solid transparent;
+  border-right: 160px solid var(--envelope-cover);
+  border-bottom: 110px solid var(--envelope-cover);
+  border-left: 160px solid var(--envelope-cover);
+}
+
+/* Carta */
+.envelope > .letter {
+  position: absolute;
+  right: 20%;
+  bottom: 0;
+  width: 58%;
+  height: 80%;
+  background: var(--primary);
+  text-align: center;
+  transition: all 1s ease-in-out;
+  box-shadow: 0 0 6px var(--shadow-color);
+  padding: 20px 10px;
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.envelope > .letter > .text {
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  color: var(--txt-color);
+  text-align: left;
+  font-size: 7px;
+}
+
+/* Corazón */
+.heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: var(--heart-color);
+  z-index: 4;
+  transform: translate(-50%, -20%) rotate(45deg);
+  transition: transform 0.5s ease-in-out 1s, background 0.3s ease-in-out;
+  box-shadow: 0 1px 6px var(--shadow-color);
+  cursor: pointer;
+}
+
+/* Suaviza el color al pasar el mouse */
+.heart:hover {
+  background: #a78bfa; /* tono morado más claro */
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--heart-color);
+  border-radius: 50%;
+}
+
+.heart:before {
+  top: -7.5px;
+}
+
+.heart:after {
+  right: 7.5px;
+}
+
+/* Animaciones al abrir */
+.flap > .envelope:before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.flap > .envelope > .letter {
+  bottom: 90px;
+  transform: scale(1.4);
+  transition-delay: 1s;
+}
+
+.flap > .heart {
+  transform: rotate(90deg);
+  transition-delay: 0.4s;
+}
+
+a {
+  text-decoration: none;  /* quita subrayado */
+  cursor: pointer;
+  color: #1a1f3b;
+}
+
+.envelope-wrapper {
+  transform: scale(1.15); /* aumenta el tamaño general */
+  transform-origin: center;
+}
+
+
+
